@@ -5,13 +5,43 @@ on:
       - main
       - backport/*.*
     paths:
-      - spack.yaml
+      - '**/spack.yaml'
 jobs:
+  setup:
+    name: Setup
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      manifests: ${{ steps.manifests.outputs.all_changed_files }}
+      any-changed: ${{ steps.manifests.outputs.any_changed }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Find modified spack.yaml manifests
+        id: manifests
+        uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
+        with:
+          files: '**/spack.yaml'
+          matrix: true
+
   cd:
-    name: CD
+    name: CD (${{ matrix.manifest }})
+    if: needs.setup.outputs.any-changed == 'true'
+    needs:
+      - setup
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        manifest: ${{ fromJson(needs.setup.outputs.manifests) }}
     uses: access-nri/build-cd/.github/workflows/cd.yml@427-deprecate-custom-scopes-for-includes
     with:
       model: ${{ vars.NAME }}
+      spack-manifest-path: ${{ matrix.manifest }}
       spack-manifest-schema-version: 3-0-0
     permissions:
       contents: write
