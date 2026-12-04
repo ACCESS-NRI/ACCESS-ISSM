@@ -14,14 +14,39 @@ on:
       - dev
       - backport/*.*
     paths:
-      - spack.yaml
+      - '**/spack.yaml'
 jobs:
-  pr-ci:
-    name: CI
+  setup:
+    name: Setup
     if: github.event.action != 'closed'
-    uses: access-nri/build-cd/.github/workflows/ci.yml@v9
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      manifests: ${{ steps.manifests.outputs.all_changed_files }}
+      any-changed: ${{ steps.manifests.outputs.any_changed }}
+    steps:
+      - name: Find modified spack.yaml manifests
+        id: manifests
+        uses: tj-actions/changed-files@9426d40962ed5378910ee2e21d5f8c6fcbf2dd96 # v47.0.6
+        with:
+          files: '**/spack.yaml'
+          matrix: true
+
+  pr-ci:
+    name: CI (${{ matrix.manifest }})
+    if: github.event.action != 'closed' && needs.setup.outputs.any-changed == 'true'
+    needs:
+      - setup
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        manifest: ${{ fromJson(needs.setup.outputs.manifests) }}
+    uses: access-nri/build-cd/.github/workflows/ci.yml@427-deprecate-custom-scopes-for-includes
     with:
       model: ${{ vars.NAME }}
+      spack-manifest-path: ${{ matrix.manifest }}
       spack-manifest-schema-version: 3-0-0
     permissions:
       pull-requests: write
@@ -31,5 +56,5 @@ jobs:
   pr-closed:
     name: Closed
     if: github.event.action == 'closed'
-    uses: access-nri/build-cd/.github/workflows/ci-closed.yml@v9
+    uses: access-nri/build-cd/.github/workflows/ci-closed.yml@427-deprecate-custom-scopes-for-includes
     secrets: inherit
