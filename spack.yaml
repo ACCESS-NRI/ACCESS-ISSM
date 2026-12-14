@@ -9,7 +9,7 @@ spack:
   - _injection: [openmpi, access-triangle]
   - _hpcs: [Gadi]
   include:
-  - path: ../config
+  - path: config
   specs:
   - access-issm
   packages:
