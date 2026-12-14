@@ -7,6 +7,7 @@ spack:
   # Release database provenance information - packages for inclusion into the database, and packages just for injection into the modules
   - _provenance: [issm]
   - _injection: [openmpi, access-triangle]
+  - _hpcs: [Gadi]
   include:
   - path: ../config
   specs:
