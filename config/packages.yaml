@@ -1,0 +1,53 @@
+packages:
+    access-triangle:
+      require:
+      - '@1.6.1'
+
+    autoconf:
+      require:
+      - '@2.72'
+
+    automake:
+      require:
+      - '@1.16.5'
+
+    libtool:
+      require:
+      - '@2.4.7'
+
+    m4:
+      require:
+      - '@1.4.19'
+
+    metis:
+      require:
+      - '@5.1.0'
+
+    netlib-scalapack:
+      require:
+      - '@2.2.0'
+
+    openmpi:
+      require:
+      - '@4.1.5'
+
+    parmetis:
+      require:
+      - '@4.0.3'
+
+    petsc:
+      require:
+      - '@3.21.1'
+
+    py-numpy:
+      require:
+      - '@1.26.4'
+
+    python:
+      require:
+      - '@3.11.14'
+
+    # Wokaround due to https://github.com/spack/spack-packages/pull/3644
+    re2c:
+      require:
+      - '@3.1'

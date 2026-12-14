@@ -43,11 +43,12 @@ jobs:
       fail-fast: false
       matrix:
         manifest: ${{ fromJson(needs.setup.outputs.manifests) }}
-    uses: access-nri/build-cd/.github/workflows/ci.yml@427-deprecate-custom-scopes-for-includes
+    uses: access-nri/build-cd/.github/workflows/ci.yml@413-change-to-callee-referenced-actions
     with:
       model: ${{ vars.NAME }}
       spack-manifest-path: ${{ matrix.manifest }}
       spack-manifest-schema-version: 3-0-0
+      spack-manifest-draft-schema-version: 1-0-0
     permissions:
       pull-requests: write
       contents: write
@@ -56,5 +57,5 @@ jobs:
   pr-closed:
     name: Closed
     if: github.event.action == 'closed'
-    uses: access-nri/build-cd/.github/workflows/ci-closed.yml@427-deprecate-custom-scopes-for-includes
+    uses: access-nri/build-cd/.github/workflows/ci-closed.yml@413-change-to-callee-referenced-actions
     secrets: inherit
