@@ -6,7 +6,7 @@ spack:
   - _spack-version: ['1.1']
   # Release database provenance information - packages for inclusion into the database, and packages just for injection into the modules
   - _provenance: [issm]
-  - _injection: [openmpi, access-triangle]
+  - _injection: []
   specs:
   - access-issm
   packages:
@@ -93,6 +93,10 @@ spack:
   modules:
     default:
       tcl:
+        include:
+        - access-issm
+        - issm
+        - access-triangle
         projections:
           access-issm: '{name}{^issm.variants.ad}/{version}'
   # Create a unified view of all installed packages
